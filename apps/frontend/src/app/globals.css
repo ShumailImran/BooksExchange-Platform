@@ -1,0 +1,526 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   1. DESIGN TOKENS MATRIX — CSS VARIABLES
+   ============================================================ */
+:root {
+  /* Primitive Colors */
+  --paper-base: #E9E2D0;
+  --paper-dark: #DCD1B4;
+  --paper-card: #F1EBDC;
+  --paper-line: #C9BC9C;
+  --ink-base: #262A22;
+  --ink-soft: #565B4C;
+  --ink-muted: #828876;
+  --oxblood-base: #A6362A;
+  --oxblood-hover: #832A20;
+  --oxblood-dark: #832A20;
+  --moss-base: #4E6449;
+  --moss-hover: #3B4E37;
+  --moss-dark: #3B4E37;
+  --brass-base: #93732E;
+  --brass-dark: #7A5E25;
+
+  /* Aliases */
+  --paper: var(--paper-base);
+  --ink: var(--ink-base);
+  --oxblood: var(--oxblood-base);
+  --moss: var(--moss-base);
+  --brass: var(--brass-base);
+
+  /* Container & Grid */
+  --container: 1180px;
+
+  /* Elevation Radii */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 6px;
+  --radius-pill: 20px;
+
+  /* Motion Durations */
+  --motion-fast: 120ms;
+  --motion-standard: 200ms;
+  --motion-slow: 350ms;
+}
+
+/* ============================================================
+   2. RESET & BASE FOUNDATIONS
+   ============================================================ */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  --tw-ring-color: var(--moss-base, #4E6449);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--moss-base, #4E6449);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Archival Text Selection Highlight */
+::selection {
+  background-color: rgba(166, 54, 42, 0.22);
+  color: var(--ink-base);
+}
+
+body {
+  background-color: var(--paper-base);
+  color: var(--ink-base);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle archival paper grain overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(38, 42, 34, 0.025) 0, transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(38, 42, 34, 0.025) 0, transparent 45%),
+    repeating-linear-gradient(0deg, rgba(38, 42, 34, 0.015) 0px, transparent 1px, transparent 2px);
+}
+
+/* Accessibility: Focus visible ring */
+:focus-visible {
+  outline: 2px solid var(--oxblood-base);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   3. LAYOUT & SECTION RHYTHM UTILITIES
+   ============================================================ */
+.wrap {
+  max-width: var(--container);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 32px;
+  padding-right: 32px;
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.section-hero {
+  padding-top: 48px;
+  padding-bottom: 56px;
+}
+
+@media (min-width: 640px) {
+  .section-hero {
+    padding-top: 72px;
+    padding-bottom: 84px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-hero {
+    padding-top: 88px;
+    padding-bottom: 110px;
+  }
+}
+
+.section-standard {
+  padding-top: 52px;
+  padding-bottom: 52px;
+}
+
+@media (min-width: 640px) {
+  .section-standard {
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-standard {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
+
+.section-compact {
+  padding-top: 36px;
+  padding-bottom: 36px;
+}
+
+@media (min-width: 640px) {
+  .section-compact {
+    padding-top: 52px;
+    padding-bottom: 52px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-compact {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
+
+/* ============================================================
+   4. BORDER LANGUAGE UTILITIES
+   ============================================================ */
+.border-solid-line {
+  border: 1px solid var(--paper-line);
+}
+
+.border-dashed-line {
+  border: 1px dashed var(--paper-line);
+}
+
+.border-dotted-line {
+  border: 1px dotted var(--paper-line);
+}
+
+.border-callout-moss {
+  border-left: 3px solid var(--moss-base);
+}
+
+/* ============================================================
+   5. TYPOGRAPHY SYSTEM
+   ============================================================ */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 700;
+  color: var(--ink-base);
+  letter-spacing: -0.01em;
+}
+
+em {
+  font-style: italic;
+  color: var(--oxblood-base);
+}
+
+.eyebrow {
+  font-family: var(--font-courier-prime), 'Courier Prime', Courier, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--moss-base);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background-color: var(--moss-base);
+}
+
+.eyebrow-dark {
+  color: #B8C7B4;
+}
+
+.eyebrow-dark::before {
+  background-color: #B8C7B4;
+}
+
+/* ============================================================
+   6. BUTTON COMPONENT VISUAL SPECS
+   ============================================================ */
+.btn {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 26px;
+  min-height: 44px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all var(--motion-standard) ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--oxblood-base);
+  color: var(--paper-base);
+  border-color: var(--oxblood-base);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+
+.btn-primary:hover {
+  background-color: var(--oxblood-hover);
+  border-color: var(--oxblood-hover);
+  box-shadow: 0 4px 14px rgba(166, 54, 42, 0.35);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--ink-base);
+  color: var(--ink-base);
+}
+
+.btn-ghost:hover {
+  background-color: var(--ink-base);
+  color: var(--paper-base);
+}
+
+.btn-moss {
+  background-color: transparent;
+  border-color: var(--moss-base);
+  color: var(--moss-base);
+}
+
+.btn-moss:hover {
+  background-color: var(--moss-base);
+  color: var(--paper-base);
+}
+
+.btn-brass {
+  background-color: var(--brass-base);
+  border-color: var(--brass-base);
+  color: var(--paper-base);
+}
+
+.btn-brass:hover {
+  background-color: var(--brass-dark);
+  border-color: var(--brass-dark);
+}
+
+/* ============================================================
+   7. STATUS & SEMANTIC PILLS
+   ============================================================ */
+.status-transit {
+  color: var(--brass-base);
+  border: 1px solid var(--brass-base);
+  background-color: rgba(147, 115, 46, 0.08);
+  border-radius: var(--radius-pill);
+}
+
+.status-pickup {
+  color: var(--oxblood-base);
+  border: 1px solid var(--oxblood-base);
+  background-color: rgba(166, 54, 42, 0.06);
+  border-radius: var(--radius-pill);
+}
+
+.status-confirmed {
+  color: var(--moss-base);
+  border: 1px solid var(--moss-base);
+  background-color: rgba(78, 100, 73, 0.08);
+  border-radius: var(--radius-pill);
+}
+
+.status-completed {
+  color: var(--ink-soft);
+  border: 1px solid var(--paper-line);
+  background-color: transparent;
+  border-radius: var(--radius-pill);
+}
+
+/* ============================================================
+   8. FORM CONTROL VISUAL SPECS
+   ============================================================ */
+@layer components {
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    height: 44px;
+    font-family: var(--font-inter), sans-serif;
+    font-size: 15px;
+    background-color: var(--paper-card);
+    border: 1px solid var(--paper-line);
+    border-radius: var(--radius-md);
+    padding-left: 14px;
+    padding-right: 14px;
+    color: var(--ink-base);
+    transition: border-color var(--motion-standard) ease, box-shadow var(--motion-standard) ease;
+    width: 100%;
+  }
+
+  .form-textarea {
+    height: auto;
+    min-height: 96px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--oxblood-base);
+  outline: 2px solid var(--oxblood-base);
+  outline-offset: 0;
+}
+
+.form-input-error {
+  border-color: var(--oxblood-base);
+}
+
+.form-input-success {
+  border-color: var(--moss-base);
+}
+
+/* ============================================================
+   ARCHIVAL AUTOFILL & AUTOCOMPLETE OVERRIDES
+   Overrides browser default pale blue background (#e8f0fe) with BooksExchange paper-card
+   ============================================================ */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--paper-card, #F1EBDC) inset !important;
+  box-shadow: 0 0 0 1000px var(--paper-card, #F1EBDC) inset !important;
+  -webkit-text-fill-color: var(--ink-base, #262A22) !important;
+  caret-color: var(--ink-base, #262A22) !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* ============================================================
+   ARCHIVAL TOAST NOTIFICATION STYLING (BooksExchange Tokens)
+   ============================================================ */
+[data-sonner-toaster] {
+  font-family: var(--font-inter), sans-serif !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast] {
+  background-color: var(--paper-card, #F1EBDC) !important;
+  color: var(--ink-base, #262A22) !important;
+  border: 1px solid var(--paper-line, #C9BC9C) !important;
+  border-radius: var(--radius-lg, 6px) !important;
+  box-shadow: 0 10px 28px -4px rgba(38, 42, 34, 0.16), 0 2px 8px rgba(38, 42, 34, 0.08) !important;
+  padding: 14px 16px !important;
+  gap: 10px !important;
+  font-size: 0.875rem !important;
+  line-height: 1.45 !important;
+}
+
+/* Success Toast — Moss Green Archival Stamp */
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] {
+  background-color: #F1F4EE !important;
+  border-color: rgba(78, 100, 73, 0.35) !important;
+  color: var(--moss-base, #4E6449) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-title],
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-description] {
+  color: #334330 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] {
+  color: var(--moss-base, #4E6449) !important;
+}
+
+/* Error Toast — Oxblood Red Archival Stamp */
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] {
+  background-color: #F8EFEB !important;
+  border-color: rgba(166, 54, 42, 0.35) !important;
+  color: var(--oxblood-base, #A6362A) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-title],
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-description] {
+  color: #6C2219 !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--oxblood-base, #A6362A) !important;
+}
+
+/* Warning / Info Toast — Brass & Ink */
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"],
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] {
+  background-color: #F6F2E8 !important;
+  border-color: rgba(147, 115, 46, 0.35) !important;
+  color: var(--brass-base, #93732E) !important;
+}
+
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon],
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] {
+  color: var(--brass-base, #93732E) !important;
+}
+
+/* Close button on toasts */
+[data-sonner-toaster] [data-close-button] {
+  background-color: var(--paper-base, #E9E2D0) !important;
+  border: 1px solid var(--paper-line, #C9BC9C) !important;
+  color: var(--ink-soft, #565B4C) !important;
+  transition: all 120ms ease !important;
+}
+
+[data-sonner-toaster] [data-close-button]:hover {
+  background-color: var(--paper-dark, #DCD1B4) !important;
+  color: var(--oxblood-base, #A6362A) !important;
+}
+
+/* ============================================================
+   15. CUSTOM ARCHIVAL SCROLLBAR STYLING
+   ============================================================ */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--paper-line, #C9BC9C);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ink-muted, #828876);
+}

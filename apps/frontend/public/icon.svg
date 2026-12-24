@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <style>
+      .stamp-bg {
+        fill: #F1EBDC;
+        stroke: #262A22;
+        stroke-width: 1.8;
+      }
+      .stamp-text {
+        fill: #262A22;
+        font-family: 'Courier Prime', 'Courier New', Courier, monospace;
+        font-weight: 700;
+        font-size: 12px;
+        letter-spacing: -0.2px;
+      }
+    </style>
+  </defs>
+  <circle class="stamp-bg" cx="16" cy="16" r="14.2" />
+  <text class="stamp-text" x="16" y="16.5" text-anchor="middle" dominant-baseline="central">BE</text>
+</svg>

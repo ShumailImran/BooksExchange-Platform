@@ -1,0 +1,41 @@
+# Git and IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Dependencies and caches
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-store
+
+# Build outputs
+dist
+build
+.next
+out
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+*.env
+
+# Local tests, artifacts, and scratch files
+scratch
+plans
+test.md
+status_report.md
+
+**/node_modules
+**/.next
+**/dist
+**/.env*
+**/*.env
+**/*.pem
+**/*.key
+**/*.log
+**/*.tsbuildinfo
